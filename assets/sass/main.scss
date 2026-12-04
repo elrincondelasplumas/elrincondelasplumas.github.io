@@ -530,6 +530,15 @@ $pattern-background-size: 25em;
 					background: lighten(_palette(dribbble, bg), 4);
 				}
 			}
+
+			&.fa-map-marker-alt {
+				background: _palette(location, bg);
+				color: _palette(location, fg);
+
+				&:hover {
+					background: lighten(_palette(location, bg), 4);
+				}
+			}
 		}
 
 		&.featured {
@@ -646,6 +655,29 @@ $pattern-background-size: 25em;
 					padding: 0;
 				}
 			}
+		}
+	}
+
+/* Map */
+
+	.map-embed {
+		border-radius: 6px;
+		height: 0;
+		overflow: hidden;
+		padding-bottom: 50%;
+		position: relative;
+
+		iframe {
+			border: 0;
+			height: 100%;
+			left: 0;
+			position: absolute;
+			top: 0;
+			width: 100%;
+		}
+
+		@include breakpoint('<=mobile') {
+			padding-bottom: 100%;
 		}
 	}
 

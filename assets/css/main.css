@@ -1988,6 +1988,15 @@ input, select, textarea {
 					background: #df93b8;
 				}
 
+			.icon.circle.fa-map-marker-alt {
+				background: #6fb08a;
+				color: #fff;
+			}
+
+				.icon.circle.fa-map-marker-alt:hover {
+					background: #7fb996;
+				}
+
 		.icon.featured {
 			cursor: default;
 			display: block;
@@ -2101,6 +2110,31 @@ input, select, textarea {
 			ul.buttons.stacked li:first-child {
 				padding: 0;
 			}
+
+/* Map */
+
+	.map-embed {
+		border-radius: 6px;
+		height: 0;
+		overflow: hidden;
+		padding-bottom: 50%;
+		position: relative;
+	}
+
+		.map-embed iframe {
+			border: 0;
+			height: 100%;
+			left: 0;
+			position: absolute;
+			top: 0;
+			width: 100%;
+		}
+
+	@media screen and (max-width: 736px) {
+		.map-embed {
+			padding-bottom: 100%;
+		}
+	}
 
 /* Table */
 
