@@ -26,8 +26,35 @@ Project structure
 	assets/js/      jQuery and template scripts
 	assets/webfonts/ Font Awesome web fonts
 	images/         SVG illustrations (banner, eggs, hens, chicks, quails, rooster)
+	images/gallery/ Gallery photos (foto-NN.jpg and foto-NN-thumb.jpg)
 	spec.md         Project requirements
 	.github/workflows/static.yml  GitHub Pages deployment
+
+
+Adding photos
+
+Phone photos carry EXIF metadata, including the GPS location where they were
+taken. Remove it from every new image before committing it: converting with
+sips (for example from HEIC) keeps the GPS data. Requires Pillow
+(pip3 install Pillow).
+
+1. Convert and resize (longest side 1600 px for the photo, 700 px for the
+   thumbnail):
+
+	sips -s format jpeg -Z 1600 IMG_1234.HEIC --out images/gallery/foto-16.jpg
+	sips -s format jpeg -Z 700 IMG_1234.HEIC --out images/gallery/foto-16-thumb.jpg
+
+2. Strip all metadata. This applies the EXIF rotation first, so the photo is
+   not left sideways once the orientation tag is gone:
+
+	python3 -c 'import sys; from PIL import Image, ImageOps
+	for f in sys.argv[1:]: ImageOps.exif_transpose(Image.open(f)).save(f, quality=85, optimize=True)' images/gallery/foto-16*.jpg
+
+3. Check that every file prints "clean":
+
+	python3 -c 'import sys; from PIL import Image; [print(f, "GPS FOUND" if Image.open(f).getexif().get_ifd(0x8825) else "clean") for f in sys.argv[1:]]' images/gallery/*.jpg
+
+Never commit the original phone files (HEIC or JPEG straight from the camera).
 
 
 Local development
