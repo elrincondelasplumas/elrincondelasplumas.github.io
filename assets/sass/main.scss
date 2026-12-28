@@ -531,6 +531,15 @@ $pattern-background-size: 25em;
 				}
 			}
 
+			&.fa-whatsapp {
+				background: _palette(whatsapp, bg);
+				color: _palette(whatsapp, fg);
+
+				&:hover {
+					background: lighten(_palette(whatsapp, bg), 4);
+				}
+			}
+
 			&.fa-map-marker-alt {
 				background: _palette(location, bg);
 				color: _palette(location, fg);
@@ -2045,3 +2054,19 @@ $pattern-background-size: 25em;
 	@-moz-keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 	@-webkit-keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 	@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Contact cards */
+
+	.contact-cards > div {
+		display: flex;
+	}
+
+		.contact-cards > div > section {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+		}
+
+			.contact-cards > div > section > footer {
+				margin-top: auto;
+			}

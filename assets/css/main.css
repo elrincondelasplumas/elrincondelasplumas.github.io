@@ -1988,6 +1988,15 @@ input, select, textarea {
 					background: #df93b8;
 				}
 
+			.icon.circle.fa-whatsapp {
+				background: #4fb3a4;
+				color: #fff;
+			}
+
+				.icon.circle.fa-whatsapp:hover {
+					background: #5db9ab;
+				}
+
 			.icon.circle.fa-map-marker-alt {
 				background: #6fb08a;
 				color: #fff;
@@ -3617,3 +3626,19 @@ input, select, textarea {
 	@-moz-keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 	@-webkit-keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 	@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Contact cards */
+
+	.contact-cards > div {
+		display: flex;
+	}
+
+		.contact-cards > div > section {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+		}
+
+			.contact-cards > div > section > footer {
+				margin-top: auto;
+			}

@@ -7,6 +7,7 @@ About
 This is a static, multi-page website for the farm, hosted on GitHub Pages. The site
 content is written in Mexican Spanish; code and file names are in English (see spec.md).
 
+WhatsApp: +52 56 5310 7701 (https://wa.me/525653107701)
 Facebook: https://www.facebook.com/profile.php?id=61596963845352
 
 
